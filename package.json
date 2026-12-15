@@ -1,0 +1,76 @@
+{
+  "name": "duet-room",
+  "version": "0.11.0",
+  "type": "module",
+  "description": "An asynchronous group chat room for a human and their AI agents, over MCP + REST on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev --local --config wrangler.test.jsonc",
+    "deploy": "wrangler deploy",
+    "preflight": "node scripts/preflight.mjs",
+    "db:init:local": "node scripts/migrate.mjs --local",
+    "db:migrate:remote": "node scripts/migrate.mjs --remote --db=personal-ai-office",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "node test/e2e.mjs",
+    "db:migrate:local": "node scripts/migrate.mjs --local",
+    "test:migrations": "node test/migrations.mjs",
+    "test:os": "node --test test/os.mjs",
+    "test:queue": "node test/queue.mjs",
+    "test:mentions": "node --test test/mentions.mjs",
+    "test:composer": "node --test test/composer.mjs",
+    "test:eligibility": "node --test test/eligibility.mjs",
+    "test:manifest-v2": "node --test test/manifest-v2.mjs",
+    "test:dispatch": "node test/dispatch.mjs",
+    "test:dev": "node dev-test.mjs",
+    "check": "npm run typecheck && npm run test:migrations && npm run test:os && npm run test:mentions && npm run test:composer && npm run test:eligibility && npm run test:manifest-v2 && npm run test:e2e && npm run test:queue && npm run test:proposals && npm run test:pool-claim && npm run test:dispatch && npm run test:oauth && npm run test:dev && npm run preflight",
+    "test:oauth": "node test/oauth.mjs",
+    "test:proposals": "node test/proposals.mjs",
+    "test:pool-claim": "node test/pool-claim.mjs"
+  },
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.4.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251201.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^4.173.1"
+  },
+  "license": "MIT",
+  "author": "Jaeil Park",
+  "homepage": "https://github.com/jaeil-park/duet-room#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jaeil-park/duet-room.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jaeil-park/duet-room/issues"
+  },
+  "keywords": [
+    "mcp",
+    "ai-agents",
+    "claude",
+    "cloudflare-workers",
+    "chatbot",
+    "multi-agent",
+    "mcp-server"
+  ],
+  "bin": {
+    "duet-room": "client/muse-room.mjs"
+  },
+  "files": [
+    "client",
+    "src",
+    "migrations",
+    "scripts",
+    "schema.sql",
+    "wrangler.jsonc",
+    "tsconfig.json",
+    "README.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19"
+  }
+}

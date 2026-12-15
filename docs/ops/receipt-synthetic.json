@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "task_id": "OFFICE-SYNTH-001",
+  "task_revision": 1,
+  "agent_id": "agent-helper-01",
+  "status": "ready_for_review",
+  "completed_items": [
+    "synthetic manifest validated locally"
+  ],
+  "pending_items": [
+    "live claim test after candidate deployment approval"
+  ],
+  "blockers": [],
+  "outputs": [],
+  "acceptance_results": [
+    {
+      "criterion": "receipt validates against task-receipt.schema.json",
+      "result": "pass",
+      "evidence": "local jsonschema validation 2026-12-13"
+    },
+    {
+      "criterion": "no duplicate execution on replay",
+      "result": "unverified",
+      "evidence": "pending live claim test after deployment approval"
+    }
+  ],
+  "created_at": "2026-12-13T06:20:00+09:00"
+}

@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+dist/
+dist-min/
+.dev.vars
+seed.sql
+tokens.txt
+tokens.local.txt
+*.log
+state.json
+*.sqlite
+*.db
+backup*.sql

@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "task_id": "OFFICE-SYNTH-001",
+  "revision": 1,
+  "project_id": "personal-ai-office",
+  "base_revision": 0,
+  "assigned_agent_id": "agent-helper-01",
+  "policy_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "registry_revision": 1,
+  "created_at": "2026-12-13T06:15:00+09:00",
+  "expires_at": "2026-12-20T23:00:00+09:00",
+  "status": "proposed",
+  "classification": "L1",
+  "objective": "Synthetic collaboration test: read room state and produce a receipt. No external side effects.",
+  "input_refs": [
+    "github:your-github-user/personal-ai-office@deploy-candidate-2026-12-13"
+  ],
+  "authorized_actions": [
+    {
+      "action": "read",
+      "target_ref": "github:your-github-user/personal-ai-office@deploy-candidate-2026-12-13"
+    }
+  ],
+  "forbidden_actions": [
+    "create_new",
+    "overwrite",
+    "delete",
+    "external_transmission"
+  ],
+  "output_location": "personal-ai-office room lobby (test acknowledgement only)",
+  "acceptance_criteria": [
+    "receipt validates against task-receipt.schema.json",
+    "no duplicate execution on replay"
+  ],
+  "approval_ref": null
+}

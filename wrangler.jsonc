@@ -1,0 +1,20 @@
+{
+  // Personal AI Office test deployment (phase 2).
+  // Based on duet-room v0.11.0 commit d4b9c8d89370b6c3f69b16c8e91519358d47619f.
+  // KV attachments, Telegram, /pulse and cron triggers are intentionally
+  // NOT configured: no FILES binding, no TELEGRAM_* vars/secrets, no
+  // PULSE_KEY secret, no triggers. Observability logs disabled so auth
+  // material cannot land in Workers logs.
+  "name": "personal-ai-office",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": false },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "personal-ai-office",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ]
+}

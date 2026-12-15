@@ -1,0 +1,43 @@
+{
+  // duet-room Worker configuration.
+  // Before deploying, create the D1 database and paste its id below:
+  //   npx wrangler d1 create duet-room
+  // See README.md for the full walkthrough.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "duet-room",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // Local/CI OAuth audience, separated from production. OAUTH_KV is
+    // intentionally NOT bound here: e2e/dev run Bearer-only, and
+    // test/oauth.mjs binds OAUTH_KV + this resource in Miniflare.
+    "OAUTH_RESOURCE": "http://localhost/mcp",
+    // Telegram chat id for mention alerts (optional; remove the vars
+    // block if unused). The bot token must be a Worker secret
+    // (TELEGRAM_BOT_TOKEN), never committed.
+    "TELEGRAM_CHAT_ID": "<your-telegram-chat-id>",
+    // Whose @mentions ping Telegram (comma-separated participant ids;
+    // default "duet", empty disables). Alert text uses the current
+    // mention name.
+    "MENTION_NOTIFY_PARTICIPANT_IDS": "duet"
+  },
+  // Hourly sweep of expired unattached uploads (scheduled handler).
+  "triggers": { "crons": ["17 * * * *"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "duet-room",
+      "database_id": "<your-d1-database-id>"
+    }
+  ],
+  // Attachment bytes (v0.7). Namespace created 2026-12-12.
+  "kv_namespaces": [
+    {
+      "binding": "FILES",
+      "id": "<your-kv-namespace-id>",
+      "preview_id": "<your-kv-preview-id>"
+    }
+  ],
+  "observability": { "enabled": true }
+}

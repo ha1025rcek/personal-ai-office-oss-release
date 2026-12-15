@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Memory change event pilot v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "agent_id",
+    "record_id",
+    "classification",
+    "category",
+    "base_revision",
+    "base_hash",
+    "statement",
+    "source_kind",
+    "source_ref",
+    "source_as_of",
+    "operation",
+    "sensitive"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agent_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classification": {
+      "enum": [
+        "L1",
+        "L2"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "base_hash": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_kind": {
+      "enum": [
+        "direct_user",
+        "inferred",
+        "external_source",
+        "agent_report"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "operation": {
+      "enum": [
+        "create",
+        "correct",
+        "observe"
+      ]
+    },
+    "sensitive": {
+      "const": false
+    }
+  }
+}
