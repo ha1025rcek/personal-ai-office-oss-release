@@ -1,4 +1,4 @@
--- Task Pool step 3 (lobby #353 / #355): the pool itself — atomic eligible
+-- Task Pool step 3: the pool itself — atomic eligible
 -- claim, monotonic fencing and actualExecutor separation.
 --
 -- The pool is deliberately separate from the approved assigned-task path

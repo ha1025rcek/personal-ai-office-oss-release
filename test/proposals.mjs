@@ -1,4 +1,4 @@
-// Planning-proposal safety tests (lobby #270): a proposal must never
+// Planning-proposal safety tests: a proposal must never
 // become execution authority. Run from the repository root with
 // node test/proposals.mjs. Local Miniflare only, synthetic seed.
 import assert from "node:assert/strict";

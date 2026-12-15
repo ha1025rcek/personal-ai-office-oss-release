@@ -1,6 +1,6 @@
 # Pull Task Pool — step 1: planning proposals
 
-Design adopted in lobby #264/#266/#268/#270. This step is deliberately
+This step is deliberately
 the smallest authority-free slice; later steps (manifest v2, eligible
 claim, dependency/priority, reviewer separation) are separate PRs.
 
@@ -43,7 +43,7 @@ separate explicit operator action — never automatically.
   caps are evaluated inside the single atomic claim update
   (fastest ≠ best); availability escalation prevents pool stalls.
 
-## Step 2a: pure eligibility evaluation (lobby #301)
+## Step 2a: pure eligibility evaluation
 
 `src/eligibility.ts` is the reusable hard-filter layer for the later
 eligible-claim step, with synthetic tests in `test/eligibility.mjs`.
@@ -98,7 +98,7 @@ Action profiles are verified evidence about the claimer, not a task
 field, so this PR adds no schema: the later claim step decides where
 it reads them from.
 
-## Step 2b: manifest v2 candidate validation (lobby #310/#323/#335, multi-window #347/#348)
+## Step 2b: manifest v2 candidate validation
 
 `src/manifest-v2.ts` is the pure, fail-closed validator for the
 manifest v2 *candidate* contract, with synthetic tests in
@@ -323,7 +323,7 @@ query, usage registry read or approval flow is added here. Step 2a's
 rankings and claim modes are decided; this module only makes sure the
 candidate document itself is well formed, integral and non-executable.
 
-## Step 3: the atomic eligible claim, fencing and `actualExecutor` (lobby #353/#355)
+## Step 3: the atomic eligible claim, fencing and `actualExecutor`
 
 `src/pool.ts` + migration `0035` are the first pool step that owns state:
 the work item, the server-side executor facts, the per-work

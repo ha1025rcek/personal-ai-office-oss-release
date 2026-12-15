@@ -1,4 +1,4 @@
--- Planning proposals (Task Pool step 1, lobby #270): a proposal is a
+-- Planning proposals (Task Pool step 1): a proposal is a
 -- planning record only. It carries no assignee, claim, manifest or
 -- approval, and no code path converts it into an executable task;
 -- that conversion stays a separate, separately approved step.

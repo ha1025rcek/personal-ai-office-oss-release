@@ -1,6 +1,5 @@
 /** Task Pool manifest v2 candidate contract: a pure, fail-closed
- * validation and normalization function (Task Pool step 2b; lobby
- * #310/#323/#335).
+ * validation and normalization function (Task Pool step 2b).
  *
  * A v2 "candidate" is the untrusted document a later pool step would
  * compose from a proposal: the work key, the fencing generation, the

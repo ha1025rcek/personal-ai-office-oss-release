@@ -1,6 +1,6 @@
 // Run from the repository root with node --test test/eligibility.mjs
 // Synthetic unit tests for the pure Task Pool eligibility evaluation
-// (Task Pool step 2a, lobby #301). No Worker, D1 or network needed:
+// (Task Pool step 2a). No Worker, D1 or network needed:
 // the module under test is a pure function, and the dispatch import
 // only proves the approved assigned-task path stays as it was.
 import assert from "node:assert/strict";

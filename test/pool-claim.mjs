@@ -1,4 +1,4 @@
-// Task Pool step 3 (lobby #353 / #355): atomic eligible claim, monotonic
+// Task Pool step 3: atomic eligible claim, monotonic
 // fencing, actualExecutor separation and fail-closed paths.
 //
 // Run from the repository root with: node test/pool-claim.mjs

@@ -1,7 +1,7 @@
 // Run from the repository root with node --test test/manifest-v2.mjs
 // Synthetic unit tests for the pure Task Pool manifest v2 candidate
-// validation (Task Pool step 2b; lobby #310/#323/#335), extended for the
-// multi-window quota contract of #342/#344/#347/#348. No Worker, D1 or
+// validation (Task Pool step 2b), extended for the
+// multi-window quota contract. No Worker, D1 or
 // network needed: the module under test is a pure function. The v1
 // imports only prove the approved v1 manifest and digest path stay as
 // they were.

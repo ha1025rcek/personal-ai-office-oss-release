@@ -1018,7 +1018,7 @@ export interface UnknownAlertResolution {
  * resolutions from delivery requeues. Widening the enum needs
  * a migration slot after the PR #22 numbering (0030-0033
  * reserved); that normalization is tracked as an activation
- * checklist follow-up under issue #33 (docs/PREDEPLOY-PR17.md).
+ * checklist follow-up.
  */
 export async function resolveUnknownAlert(
   env: Env,

@@ -1,6 +1,5 @@
 /** Task Pool eligibility: a pure, deterministic decision function for
- * the pull pool (Task Pool step 2a; lobby #301, design #266/#268/
- * #278/#281/#283).
+ * the pull pool (Task Pool step 2a).
  *
  * This module answers one question per candidate — may this
  * participant claim this pool task right now? — and nothing else. It

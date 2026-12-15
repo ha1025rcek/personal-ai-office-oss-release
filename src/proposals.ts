@@ -1,5 +1,5 @@
 /** Planning proposals: the first, authority-free step toward a pull
- * Task Pool (lobby #264/#266/#268/#270).
+ * Task Pool.
  *
  * A proposal is a planning record only. It has no assignee, claim,
  * lease, manifest or approval, and nothing here creates a task, an

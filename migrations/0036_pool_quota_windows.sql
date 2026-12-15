@@ -1,4 +1,4 @@
--- Multi-window quota wiring (lobby #389, based on PR #44 head): the
+-- Multi-window quota wiring: the
 -- claim predicate consults per-window quota snapshots instead of the
 -- single `quota_headroom` verdict alone. Server policy decides which
 -- windows bind each provider and the freshness TTL; one snapshot row
